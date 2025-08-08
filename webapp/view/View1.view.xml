@@ -1,0 +1,37 @@
+<mvc:View controllerName="application2calendar.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+
+        <Table id="table1" items= "{oModel>/}" growing="true" growingScrollToLoad="true">
+            <columns>
+                <Column ><Label text="Level"/></Column>
+                <Column ><Label text="Period Start Date"/></Column>
+                <Column ><Label text="Period End Date"/></Column>
+                <Column ><Label text="Description"/></Column>
+                <Column ><Label text="Week Weight"/></Column>
+                <Column ><Label text="Month Weight"/></Column>
+            </columns>
+            <items>
+                <ColumnListItem >
+                    <cells>
+                        <Text text="{oModel>LEVEL}" />
+                        <Text text="{path : 'oModel>PERIODSTART', formatter : '.onDate'}" />
+                        <Text text="{path : 'oModel>PERIODEND', formatter: '.onDate'}" />
+                        <Text text="{oModel>PERIODDESC}" />
+                        <Text text="{oModel>WEEKWEIGHT}" />
+                        <Text text="{oModel>MONTHWEIGHT}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <footer>
+            <OverflowToolbar >
+                <ToolbarSpacer ></ToolbarSpacer>
+                    <Button text="Upload" press="onUpload"></Button>
+                    <Button text="Download" press="onDownload"></Button>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>
